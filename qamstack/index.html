@@ -581,24 +581,26 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--ink-3);font
       </div>
 
       <div class="step rv" style="--c:var(--blue);--ct:var(--blue-ink)">
-        <p class="verb">Add a server</p>
+        <p class="verb">Install once</p>
         <h3><i></i>AI Agent Memory</h3>
-        <p class="t">One memory every agent reads and writes back to. One line, hosted or your own box.</p>
-<pre><code><span class="k">$</span> claude mcp add --transport http \
-    agentsmemory \
-    https://aiagentmemory.dev/mcp
-<span class="c"># or self-host, with the models it needs</span>
-<span class="k">$</span> docker compose up -d</code></pre>
+        <p class="t">The record of what you and Claude Code said and did, kept on your machine and recalled through MCP. Restart Claude Code after.</p>
+<pre><code><span class="k">$</span> curl -fsSL https://raw.githubusercontent.com/\
+atvirokodosprendimai/chatlog/main/install.sh | sh
+<span class="c"># or with Homebrew</span>
+<span class="k">$</span> brew tap atvirokodosprendimai/chatlog \
+    https://github.com/atvirokodosprendimai/chatlog
+<span class="k">$</span> brew install chatlog
+<span class="k">$</span> chatlog install --bin "$(brew --prefix)/bin/chatlog"</code></pre>
         <p class="or">or</p>
         <div class="ask">
           <div class="asktop">
             <span class="lbl">Say this to your agent</span>
             <button class="copy" type="button" aria-live="polite">Copy</button>
           </div>
-          <q>Add an MCP server called agentsmemory over HTTP at https://aiagentmemory.dev/mcp, then confirm you can call its tools.</q>
-          <div class="clients"><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Claude Desktop</span></div>
+          <q>Read INSTALL.md in the https://github.com/atvirokodosprendimai/chatlog repository and follow it.</q>
+          <div class="clients"><span>Claude Code</span><span>Hermes Agent</span></div>
         </div>
-        <a class="btn" href="https://aiagentmemory.dev">aiagentmemory.dev →</a>
+        <a class="btn" href="https://github.com/atvirokodosprendimai/chatlog">GitHub →</a>
       </div>
 
       <div class="step rv" style="--c:var(--clay);--ct:var(--clay-ink)">
@@ -656,15 +658,16 @@ tool-multipathreadwrite/cmd/mrw@latest
 
       <div class="srow rv" style="--c:var(--blue);--ct:var(--blue-ink);--cbg:var(--blue-bg)">
         <div>
-          <p class="who"><span class="badge">A</span> <a class="xlink" href="https://aiagentmemory.dev">AI Agent Memory<span class="ext" aria-hidden="true">↗</span></a></p>
+          <p class="who"><span class="badge">A</span> <a class="xlink" href="https://github.com/atvirokodosprendimai/chatlog">AI Agent Memory<span class="ext" aria-hidden="true">↗</span></a></p>
           <p class="best">Best at keeping the reasoning after the context is gone.</p>
-          <p class="caps"><span class="key">MCP over HTTP</span><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Claude Desktop</span><span>Browser connector</span><span>Hosted or self-hosted</span></p>
+          <p class="caps"><span class="key">Hooks, plus an MCP server</span><span>Claude Code</span><span>Hermes Agent</span><span>On your machine</span></p>
         </div>
         <ul class="slist">
-          <li><span>What was rejected, and why, outlives the session. Your code cannot show you that.</span></li>
-          <li><span>Correcting a memory ends the old one. The version that was wrong stops surfacing in search.</span></li>
-          <li><span>A memory can be pinned to the code it describes. When that code moves, search marks the memory stale.</span></li>
-          <li><span>After a compaction, Claude Code re-reads the memory on its own. Two hooks, no setup.</span></li>
+          <li><span>Every prompt, answer and tool call is recorded as it happens, in one SQLite file on your machine.</span></li>
+          <li><span>Search by exact words with nothing else running; add an embedder and it also searches by meaning.</span></li>
+          <li><span>Short notes keep what was decided and what was rejected, linked to what they are about.</span></li>
+          <li><span>After a compaction, a <code>/clear</code> or a new session, the previous turns come back on their own, with their tool calls.</span></li>
+          <li><span>The tool is chatlog. Source on <a href="https://github.com/atvirokodosprendimai/chatlog">GitHub<span class="ext" aria-hidden="true">↗</span></a>, AGPL-3.0.</span></li>
         </ul>
       </div>
 
@@ -685,16 +688,16 @@ tool-multipathreadwrite/cmd/mrw@latest
 
     <div class="together rv">
       <div class="togtop">
-        <h3>Start in Claude Code. Finish in Cursor. Same memory.</h3>
+        <h3>Start today. Pick up tomorrow. Same memory.</h3>
         <p class="lede">
           Each one installs and works on its own. Together they cover a job that runs for days:
-          every tool reads the same memory, and Codex picks up what Claude wrote down.
+          the next session reads what the last one decided, even after a compaction or a /clear.
         </p>
       </div>
       <div class="tflow">
         <p><b>Memory carries the decisions</b>
-          The reasoning is written down. The next session can recall it, whichever tool you
-          open.</p>
+          The reasoning is written down. The next session can recall it, after a compaction,
+          a /clear or a restart.</p>
         <p><b>Done still needs proof</b>
           Across days as well as inside a session, because the evidence is written down.</p>
         <p><b><a class="xlink" href="https://github.com/atvirokodosprendimai/tool-multipathreadwrite">mrw<span class="ext" aria-hidden="true">↗</span></a> does the edits in one pass</b>
@@ -822,13 +825,13 @@ cd tool-multipathreadwrite &amp;&amp; ./scripts/measure.sh</code></pre>
       </details>
 
       <details class="rv"><summary>Do I need to be an expert to use these?</summary>
-        <p>No. Two slash commands, one line of config, one binary.</p>
+        <p>No. Two slash commands, one install script, one binary.</p>
         <p>You do need a project you care about being correct, and Quality Harness will ask you to work a particular way once it is in. For a weekend prototype, none of this pays for itself.</p>
       </details>
 
       <details class="rv"><summary>Do I have to take all three?</summary>
         <p>No, and most people should not. Each installs on its own. Start with whichever problem actually happened to you.</p>
-        <p>They do compose. The memory carries decisions between sessions and between tools, the harness keeps the evidence across days, and <code>mrw</code> does the edits in one pass. None of them needs the others to be present.</p>
+        <p>They do compose. The memory carries decisions between sessions, the harness keeps the evidence across days, and <code>mrw</code> does the edits in one pass. None of them needs the others to be present.</p>
       </details>
 
       <details class="rv"><summary>What does Quality Harness do, exactly?</summary>
@@ -838,8 +841,8 @@ cd tool-multipathreadwrite &amp;&amp; ./scripts/measure.sh</code></pre>
       </details>
 
       <details class="rv"><summary>What does AI Agent Memory do, exactly?</summary>
-        <p>It is an MCP server your agents read and write. Decisions, rejected alternatives, and what a past session got wrong go in. Your code cannot show you any of that, because a fix looks identical to code that was always right.</p>
-        <p>You write as you work, and the next session recalls it. After a compaction Claude Code re-reads the memory on its own. Correcting a memory ends the old version, so the wrong one stops surfacing in search, and a memory pinned to a piece of code is flagged stale when that code moves.</p>
+        <p>It records what you and Claude Code said and did, on your machine, and Claude recalls it through MCP: what was decided last week, why a file looks the way it does, what the session was doing before a compaction. Your code cannot show you any of that, because a fix looks identical to code that was always right.</p>
+        <p>Hooks write every prompt and tool call as it happens. After a compaction, a /clear or a new session, the previous turns come back on their own. Short notes keep decisions and rejected alternatives, linked to what they are about. An old exchange that may no longer hold can be archived: kept, but out of search until it is restored with a reason.</p>
         <p>Skip it on a project with no history worth keeping. And it makes no token-saving claim: nothing here measures that.</p>
       </details>
 
@@ -850,23 +853,21 @@ cd tool-multipathreadwrite &amp;&amp; ./scripts/measure.sh</code></pre>
       </details>
 
       <details class="rv"><summary>Can I start in one tool and finish in another?</summary>
-        <p>Yes, and that is what the memory is for. One command wires Claude Code, Codex, Cursor and Claude Desktop to the same memory, so what you settled in one is there in the next. Codex does not resume Claude's session. It recalls what Claude wrote down.</p>
-        <p>Claude in the browser is a different route. The memory server implements the claude.ai connector handshake and that flow is tested against Claude's own callback URL. You create a connector credential in your dashboard and add it in Claude, and a self-hosted server has to be publicly reachable over HTTPS before the browser can see it. A full round trip, written in the terminal and read in the browser, has not been recorded yet.</p>
-        <p>The automatic recall after a compaction is a Claude Code hook, so the other clients get the memory and the tools without that part.</p>
+        <p>Partly. The memory follows Claude Code and Hermes Agent: chatlog reads both their histories into the same store, so what you settled in one is found from the other. Hermes does not resume Claude's session. It recalls what Claude wrote down.</p>
+        <p>No other client is wired by the installer. The MCP server runs over stdio on your machine, so Claude in the browser cannot reach it. The automatic recall after a compaction is a Claude Code hook.</p>
       </details>
 
       <details class="rv"><summary>Is this Claude only?</summary>
-        <p>No. The Quality Harness checks are ordinary programs any pipeline can run, and it ships an MCP server that speaks to Claude Desktop. AI Agent Memory installs for Claude Code, Codex, Cursor and Claude Desktop. <code>mrw</code> is a plain command any agent or human can run.</p>
+        <p>No. The Quality Harness checks are ordinary programs any pipeline can run, and it ships an MCP server that speaks to Claude Desktop. AI Agent Memory installs for Claude Code and Hermes Agent. <code>mrw</code> is a plain command any agent or human can run.</p>
       </details>
 
-      <details class="rv"><summary>Does my code leave my machine, and should I self-host?</summary>
-        <p>Only if you choose it. The Quality Harness checks and <code>mrw</code> are local programs. AI Agent Memory is the only one of the three with a decision to make.</p>
-        <p>Self-host it if you have the hardware for the models. Compose can run them for you, so you are paying for the machine and a one-time model download. Run the server on its own and it still works: memories are stored and text search runs, and recall gets sharper once an embedder is there.</p>
-        <p>Use the hosted service if you would rather not host models at all. It is the same server either way. One difference is about routing: the Claude browser connector needs a publicly reachable HTTPS address, which the hosted service has and a laptop does not.</p>
+      <details class="rv"><summary>Does my code leave my machine?</summary>
+        <p>No. All three are local programs. AI Agent Memory keeps its store on your machine, in one SQLite file in a directory only you can read, and redacts known secret formats, best-effort, before anything is stored.</p>
+        <p>Nothing leaves the machine, except the texts sent to an embedder and reranker you configure yourself. Without one it still works: exchanges are stored and full-text search runs, and search by meaning arrives once an embedder is there.</p>
       </details>
 
       <details class="rv"><summary>What does it cost?</summary>
-        <p>The tools are free and open source. Self-hosting the memory server costs whatever the machine costs. There is a hosted service if you would rather not run one.</p>
+        <p>The tools are free and open source. The memory runs on your own machine, so there is no service to pay for; an embedder, if you add one, costs whatever its machine costs.</p>
       </details>
 
     </div>
@@ -911,7 +912,7 @@ cd tool-multipathreadwrite &amp;&amp; ./scripts/measure.sh</code></pre>
     <span>by <a href="https://github.com/atvirokodosprendimai">Atviro Kodo Sprendimai</a></span>
     <span class="sp"></span>
     <a href="/quality-harness/">Quality Harness</a>
-    <a href="https://aiagentmemory.dev">AI Agent Memory</a>
+    <a href="https://github.com/atvirokodosprendimai/chatlog">AI Agent Memory</a>
     <a href="/mrw/">MultiPath R/W</a>
     <a href="https://atvirokodosprendimai.github.io/">↑ atvirokodosprendimai</a>
   </div>
@@ -1013,9 +1014,10 @@ cd tool-multipathreadwrite &amp;&amp; ./scripts/measure.sh</code></pre>
             "@type": "SoftwareApplication",
             "name": "AI Agent Memory",
             "applicationCategory": "DeveloperApplication",
-            "operatingSystem": "macOS, Linux, Windows",
-            "url": "https://aiagentmemory.dev",
-            "description": "An MCP server. What you decided, and what you rejected, outlive the session. One command wires Claude Code, Codex, Cursor and Claude Desktop to the same memory, and after a compaction Claude Code re-reads it on its own. Hosted or self-hosted.",
+            "operatingSystem": "macOS, Linux",
+            "url": "https://github.com/atvirokodosprendimai/chatlog",
+            "codeRepository": "https://github.com/atvirokodosprendimai/chatlog",
+            "description": "chatlog: the record of what you and Claude Code said and did, kept on your machine and recalled through MCP. Hooks record every turn; after a compaction, a /clear or a new session the previous turns come back on their own. Search by exact words, and by meaning once an embedder is configured. Reads Hermes Agent's history too.",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -1064,7 +1066,7 @@ cd tool-multipathreadwrite &amp;&amp; ./scripts/measure.sh</code></pre>
           "name": "Do I need to be an expert to use these?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Two slash commands, one line of config, one binary. You do need a project you care about being correct, and Quality Harness will ask you to work a particular way once it is in. For a weekend prototype, none of this pays for itself."
+            "text": "No. Two slash commands, one install script, one binary. You do need a project you care about being correct, and Quality Harness will ask you to work a particular way once it is in. For a weekend prototype, none of this pays for itself."
           }
         },
         {
@@ -1072,7 +1074,7 @@ cd tool-multipathreadwrite &amp;&amp; ./scripts/measure.sh</code></pre>
           "name": "Do I have to take all three?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, and most people should not. Each installs on its own. Start with whichever problem actually happened to you. They do compose. The memory carries decisions between sessions and between tools, the harness keeps the evidence across days, and mrw does the edits in one pass. None of them needs the others to be present."
+            "text": "No, and most people should not. Each installs on its own. Start with whichever problem actually happened to you. They do compose. The memory carries decisions between sessions, the harness keeps the evidence across days, and mrw does the edits in one pass. None of them needs the others to be present."
           }
         },
         {
@@ -1088,7 +1090,7 @@ cd tool-multipathreadwrite &amp;&amp; ./scripts/measure.sh</code></pre>
           "name": "What does AI Agent Memory do, exactly?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is an MCP server your agents read and write. Decisions, rejected alternatives, and what a past session got wrong go in. Your code cannot show you any of that, because a fix looks identical to code that was always right. You write as you work, and the next session recalls it. After a compaction Claude Code re-reads the memory on its own. Correcting a memory ends the old version, so the wrong one stops surfacing in search, and a memory pinned to a piece of code is flagged stale when that code moves. Skip it on a project with no history worth keeping. And it makes no token-saving claim: nothing here measures that."
+            "text": "It records what you and Claude Code said and did, on your machine, and Claude recalls it through MCP: what was decided last week, why a file looks the way it does, what the session was doing before a compaction. Your code cannot show you any of that, because a fix looks identical to code that was always right. Hooks write every prompt and tool call as it happens. After a compaction, a /clear or a new session, the previous turns come back on their own. Short notes keep decisions and rejected alternatives, linked to what they are about. An old exchange that may no longer hold can be archived: kept, but out of search until it is restored with a reason. Skip it on a project with no history worth keeping. And it makes no token-saving claim: nothing here measures that."
           }
         },
         {
@@ -1104,7 +1106,7 @@ cd tool-multipathreadwrite &amp;&amp; ./scripts/measure.sh</code></pre>
           "name": "Can I start in one tool and finish in another?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, and that is what the memory is for. One command wires Claude Code, Codex, Cursor and Claude Desktop to the same memory, so what you settled in one is there in the next. Codex does not resume Claude's session. It recalls what Claude wrote down. Claude in the browser is a different route. The memory server implements the claude.ai connector handshake and that flow is tested against Claude's own callback URL. You create a connector credential in your dashboard and add it in Claude, and a self-hosted server has to be publicly reachable over HTTPS before the browser can see it. A full round trip, written in the terminal and read in the browser, has not been recorded yet. The automatic recall after a compaction is a Claude Code hook, so the other clients get the memory and the tools without that part."
+            "text": "Partly. The memory follows Claude Code and Hermes Agent: chatlog reads both their histories into the same store, so what you settled in one is found from the other. Hermes does not resume Claude's session. It recalls what Claude wrote down. No other client is wired by the installer. The MCP server runs over stdio on your machine, so Claude in the browser cannot reach it. The automatic recall after a compaction is a Claude Code hook."
           }
         },
         {
@@ -1112,15 +1114,15 @@ cd tool-multipathreadwrite &amp;&amp; ./scripts/measure.sh</code></pre>
           "name": "Is this Claude only?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The Quality Harness checks are ordinary programs any pipeline can run, and it ships an MCP server that speaks to Claude Desktop. AI Agent Memory installs for Claude Code, Codex, Cursor and Claude Desktop. mrw is a plain command any agent or human can run."
+            "text": "No. The Quality Harness checks are ordinary programs any pipeline can run, and it ships an MCP server that speaks to Claude Desktop. AI Agent Memory installs for Claude Code and Hermes Agent. mrw is a plain command any agent or human can run."
           }
         },
         {
           "@type": "Question",
-          "name": "Does my code leave my machine, and should I self-host?",
+          "name": "Does my code leave my machine?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only if you choose it. The Quality Harness checks and mrw are local programs. AI Agent Memory is the only one of the three with a decision to make. Self-host it if you have the hardware for the models. Compose can run them for you, so you are paying for the machine and a one-time model download. Run the server on its own and it still works: memories are stored and text search runs, and recall gets sharper once an embedder is there. Use the hosted service if you would rather not host models at all. It is the same server either way. One difference is about routing: the Claude browser connector needs a publicly reachable HTTPS address, which the hosted service has and a laptop does not."
+            "text": "No. All three are local programs. AI Agent Memory keeps its store on your machine, in one SQLite file in a directory only you can read, and redacts known secret formats, best-effort, before anything is stored. Nothing leaves the machine, except the texts sent to an embedder and reranker you configure yourself. Without one it still works: exchanges are stored and full-text search runs, and search by meaning arrives once an embedder is there."
           }
         },
         {
@@ -1128,7 +1130,7 @@ cd tool-multipathreadwrite &amp;&amp; ./scripts/measure.sh</code></pre>
           "name": "What does it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The tools are free and open source. Self-hosting the memory server costs whatever the machine costs. There is a hosted service if you would rather not run one."
+            "text": "The tools are free and open source. The memory runs on your own machine, so there is no service to pay for; an embedder, if you add one, costs whatever its machine costs."
           }
         }
       ]

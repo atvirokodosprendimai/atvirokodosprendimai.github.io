@@ -29,13 +29,13 @@ quadrature amplitude modulation, the telecoms signal-modulation scheme.
   nothing.
   Its own page, with why it matters now and the six habits that make it work:
   https://qamstack.dev/quality-harness/
-- [AI Agent Memory](https://aiagentmemory.dev): an MCP memory server. Wings (projects), rooms
-  (aspects) and drawers (verbatim memories), plus a temporal knowledge graph of
-  subject-predicate-object facts with validity windows. Holds what source cannot show: what was
-  decided, what was rejected, what a past session got wrong. One memory for every agent holding
-  the workspace token, with the installer wiring Claude Code, Codex, Cursor and Claude Desktop.
-  Correcting a memory ends the old one, and the wrong version stops surfacing in search. A memory
-  can be pinned to the code it describes, and search marks it stale when that code moves. Hosted or self-hosted.
+- [AI Agent Memory](https://github.com/atvirokodosprendimai/chatlog): chatlog, the record of what
+  you and Claude Code said and did, kept on your machine and recalled by Claude through MCP. Hooks
+  write every prompt and tool call as it happens; after a compaction, a `/clear` or a new session
+  the previous turns come back on their own. Search by exact words (SQLite FTS5) with nothing else
+  running, and by meaning once an embedder is configured. Short notes hold what source cannot show:
+  what was decided, what was rejected, what a past session got wrong, linked to what they are
+  about. Reads Hermes Agent's history too. AGPL-3.0.
 - [MultiPath Read/Write](https://github.com/atvirokodosprendimai/tool-multipathreadwrite): a Go
   CLI (`mrw`). Reads many file ranges and applies many edits in one call, all or nothing, with a
   verdict per hunk and a SHA-256 read-before-modify ledger.
@@ -107,19 +107,13 @@ with it. mrw stayed at two calls throughout. Re-run it rather than quoting this 
 
 There is no measured token saving for AI Agent Memory, and none is claimed.
 
-## Hosted or self-hosted, and why the choice is not even
+## Where the memory runs
 
-AI Agent Memory is the only one of the three with a deployment choice; the Quality Harness gates
-and `mrw` are local programs either way.
-
-Self-hosting is Docker plus the models that do the embedding and the reranking. Compose overlays
-can run those for you, so the cost is hardware and a one-time model download. The server also runs WITHOUT them: memories are stored and lexical search works,
-and recall becomes semantic once an embedder is present, so a bare install is degraded rather
-than broken. Choose self-hosted if you have the hardware for the models, hosted if you would
-rather not host them. It is the same server either way.
-
-One capability does split them: the claude.ai browser connector needs a publicly reachable HTTPS
-endpoint, so a self-hosted server on localhost cannot be added as one.
+All three run on your machine. AI Agent Memory keeps one SQLite store in a data directory only you
+can read, redacts known secret formats (best-effort) before anything is stored, and sends nothing
+out except the texts it gives an embedder and reranker you configure. Without them it still works:
+exchanges are stored and full-text search runs, and search by meaning arrives once an embedder is
+present, so a bare install is degraded rather than broken.
 
 ## Using them together
 
@@ -132,11 +126,9 @@ job that runs for days:
   down.
 - MultiPath Read/Write does the edits in one pass, so a change across many files is still two steps.
 
-One command wires Claude Code, Codex, Cursor and Claude Desktop to the same memory, so you can
-start in one and continue in another. The memory is what moves between them: Codex does not
-resume Claude's session, it recalls what Claude wrote down. The
-automatic recall after a compaction is a Claude Code hook, so Cursor and Claude Desktop get the
-memory and the MCP tools without that part.
+The memory follows Claude Code and Hermes Agent: chatlog reads both their histories into one store,
+so what you settled in one is found from the other. Hermes does not resume Claude's session, it
+recalls what Claude wrote down. The automatic recall after a compaction is a Claude Code hook.
 
 ## MCP, and which clients each tool reaches
 
@@ -146,11 +138,9 @@ MCP" is true; "all three can be registered with claude.ai" is not.
 - Quality Harness: an MCP server over stdio, reaching Claude Desktop and any stdio client, not
   claude.ai in the browser. Its MCP surface is read-only by construction: the gates that would run
   a command supplied by the corpus are deliberately absent, and a test keeps them absent.
-- AI Agent Memory: HTTP. The server implements the claude.ai remote-connector OAuth handshake and
-  that flow is tested against Claude's own callback URL. Setup is a connector credential created in
-  the dashboard, and a self-hosted server must be publicly reachable over
-  HTTPS before the browser can reach it. A full round trip, written in a terminal and read in the
-  browser, has not been recorded.
+- AI Agent Memory: an MCP server over stdio (`chatlog mcp`), started by Claude Code on the machine
+  that holds the store, beside the hooks that record each turn. It reaches Claude Code and any
+  stdio client, not claude.ai in the browser.
 - MultiPath Read/Write: the same binary speaks MCP as a subcommand, `mrw mcp`, over newline
   delimited JSON-RPC on stdin and stdout. It serves ONE fixed checkout on the machine it runs on
   and reads and writes files there, so a client with no filesystem has nothing for it to act on.
